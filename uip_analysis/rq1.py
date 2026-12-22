@@ -132,9 +132,25 @@ def run(raw=None):
     nat_tbl.to_csv(OUT / "rq1_nature_by_domain.csv")
 
     # ---- figures
+    # Fig. 3: stacked bars, categories from most to least frequent (bottom to top) and domains by total bar height
+    # (ties broken by number of exemplars), as in the paper
+    cat_order = sorted(CATS, key=lambda c: -int(f[c].sum()))            # stable: ties keep the CATS order
+    totals = per_dom[CATS].sum(axis=1)
+    dom_order = sorted(DOMAINS, key=lambda d: (-totals[d], -dcount[d]))
+    colors = {"conflict": "#f4a6a6", "augmentation": "#a6f0a6", "dominance": "#a6a6f4", "independence": "#f8c88f"}
+    edges = {"conflict": "#992222", "augmentation": "#229922", "dominance": "#222299", "independence": "#b36b00"}
     fig, ax = plt.subplots(figsize=(7, 3.6))
-    per_dom[["dominance", "conflict", "augmentation"]].plot(kind="bar", ax=ax, width=0.8)
+    bottom = pd.Series(0, index=dom_order)
+    for c in cat_order:
+        vals = per_dom.loc[dom_order, c]
+        bars = ax.bar(dom_order, vals, bottom=bottom, width=0.6, color=colors[c], edgecolor=edges[c], label=c.capitalize())
+        for bar, v in zip(bars, vals):
+            if v == 0:
+                bar.set_linewidth(0)            # no outline for empty segments
+        ax.bar_label(bars, labels=[str(v) if v else "" for v in vals], label_type="center", fontsize=8)
+        bottom += vals
     ax.set_ylabel("Number of case studies"); ax.set_xlabel("")
+    ax.legend(ncol=4, loc="upper center", bbox_to_anchor=(0.5, -0.3), frameon=True)
     plt.xticks(rotation=35, ha="right"); plt.tight_layout()
     fig.savefig(OUT / "rq1_fig_categories.png", dpi=200); plt.close(fig)
 
