@@ -44,7 +44,7 @@ LABELS = {"augmentation", "conflict", "dominance", "independence"}
 
 
 def _first_match(raw, cid, fields, pattern):
-    """First excerpt that supports `pattern` (a label that is followed by no text, as in a template-only answer, does not count)."""
+    """First excerpt that supports `pattern` (a label that is followed by no text, as in a label-only answer, does not count)."""
     pat = re.compile(pattern, re.I)
     for f in fields:
         t = raw.loc[cid, f]

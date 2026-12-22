@@ -1,4 +1,4 @@
-ID,conflict,dominance,augmentation,independence,template_only
+ID,conflict,dominance,augmentation,independence,label_only
 CS1,1,0,1,0,0
 CS2,1,1,1,0,0
 CS3,3,4,0,1,0
@@ -6,13 +6,13 @@ CS4,1,1,1,1,1
 CS5,0,1,1,0,0
 CS6,0,0,1,0,0
 CS7,1,0,1,0,1
-CS8,1,1,1,1,1
+CS8,0,0,0,1,1
 CS9,0,2,1,0,0
 CS10,1,0,0,0,0
 CS11,1,0,2,0,0
 CS12,1,1,1,0,0
 CS13,1,0,0,0,0
-CS14,1,1,1,1,1
+CS14,0,0,0,1,1
 CS15,0,2,1,0,0
 CS16,1,1,1,0,0
 CS17,1,0,0,0,0

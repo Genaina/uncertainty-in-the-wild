@@ -13,75 +13,69 @@ RQ1 - Types of uncertainty interaction
 [6.1.1] Interaction categories, automatic cross-check (count per exemplar):
    strict  = explicit case-specific text only
    lenient = + tentative marks '(?)' / '(Possible)'
-   full    = + template-only answers (label without content) counted as present
+   full    = + label-only answers (category selected by the contributor, template definition only)
               strict  lenient  full
-dominance          6        8    11
-conflict          10       10    14
-augmentation       9       10    14
+dominance          6        8     9
+conflict          10       10    12
+augmentation       9       10    12
 independence       1        1     4
 
 [MANUAL] Per-exemplar counts from the manual coding (n = 18):
-   dominance     11/18 = 61.1%
-   conflict      14/18 = 77.8%
-   augmentation  14/18 = 77.8%
+   dominance      9/18 = 50.0%
+   conflict      12/18 = 66.7%
+   augmentation  12/18 = 66.7%
    independence   4/18 = 22.2%
-   Template-only answers kept in the counts (flagged, no case-specific text): CS4, CS7, CS8, CS14
-   Sensitivity -- excluding the template-only cases (n = 14): dominance 8/14, conflict 10/14, augmentation 10/14, independence 1/14
+   Label-only answers kept in the counts (contributor-selected, no case-specific text): CS4, CS7, CS8, CS14
+   Sensitivity -- excluding the label-only cases (n = 14): dominance 8/14, conflict 10/14, augmentation 10/14, independence 1/14
    Cross-check: the automatic 'full' rule reproduces the manual coding for every exemplar and category: True
 
 [EVIDENCE] How each manual count is supported by the verbatim text
-   (layers: explicit text -> tentative mark -> template-only; the count is their union)
+   (layers: explicit text -> tentative mark -> label-only; the count is their union)
 
-   DOMINANCE  11/18 counted: CS2, CS3, CS4, CS5, CS8, CS9, CS12, CS14, CS15, CS16, CS18
+   DOMINANCE  9/18 counted: CS2, CS3, CS4, CS5, CS9, CS12, CS15, CS16, CS18
      explicit text   ( 6): CS2, CS3, CS5, CS12, CS15, CS18
      tentative mark  ( 2): CS9, CS16
-     template-only   ( 3): CS4, CS8, CS14
+     label-only      ( 1): CS4
        CS2   [explicit text] Dominance: U1 completely dominates U4; the uncertainty of the redundant master activation delay is strictly ir...
        CS3   [explicit text] Dominance: U1 dominates U2; U4 and U2 dominate U3; U5 and U1 dominate U8; U7 and U2 dominate U6. Augmentation:...
-       CS4   [template-only] (template definition only; no case-specific text)
+       CS4   [label-only] selected: 'Uncertainties may exist in all four categories, depending on their interaction at run time.' (templ...
        CS5   [explicit text] Dominance: If an act of human behavior is not modeled, the model will fail to capture it even if it is probabi...
-       CS8   [template-only] (template definition only; no case-specific text)
        CS9   [tentative mark] dominance (?) U1 -> U5: augmentation (?) U7 -> U5 -> U1: dominance + augmentation (?)
-       CS12  [explicit text] Battery measurement × mission continuation -> Dominance
-       CS14  [template-only] (template definition only; no case-specific text)
+       CS12  [explicit text] Dominance (battery uncertainty dominates mission feasibility) Obstacle uncertainty × belief uncertainty → Augm...
        CS15  [explicit text] Dominance: U1 (Incompleteness) dominates U2 (Fidelity) and U3 (AI Reliability). If key variables affecting beh...
        CS16  [tentative mark] Dominance If the resolution logic depends directly on perception confidence (e.g., “if pedestrian probability ...
        CS18  [explicit text] Dominance (one uncertainty makes others irrelevant): In degraded lighting / heavy occlusion, environment/perce...
 
-   CONFLICT  14/18 counted: CS1, CS2, CS3, CS4, CS7, CS8, CS10, CS11, CS12, CS13, CS14, CS16, CS17, CS18
+   CONFLICT  12/18 counted: CS1, CS2, CS3, CS4, CS7, CS10, CS11, CS12, CS13, CS16, CS17, CS18
      explicit text   (10): CS1, CS2, CS3, CS10, CS11, CS12, CS13, CS16, CS17, CS18
      tentative mark  ( 0): -
-     template-only   ( 4): CS4, CS7, CS8, CS14
+     label-only      ( 2): CS4, CS7
        CS1   [explicit text] Conflict (dominant): improving responsiveness (more frequent monitoring/replanning, aggressive leadership chan...
        CS2   [explicit text] Conflict: Mitigating U3 (FDIR Response Latency) requires assigning higher CPU scheduling priority to the activ...
        CS3   [explicit text] Conflict: Reducing U7 by having the system try tactics to measure their latency, increases U4, U3, U6.
-       CS4   [template-only] (template definition only; no case-specific text)
-       CS7   [template-only] (template definition only; no case-specific text)
-       CS8   [template-only] (template definition only; no case-specific text)
+       CS4   [label-only] selected: 'Uncertainties may exist in all four categories, depending on their interaction at run time.' (templ...
+       CS7   [label-only] (label with template definition only; no case-specific text)
        CS10  [explicit text] conflict; reducing uncertainty by exploring (in order to learn about frequency and/or locations of when/where ...
-       CS11  [explicit text] Signal filtering × emergency detection -> Conflict
-       CS12  [explicit text] Battery optimization × exploration behavior -> Conflict
+       CS11  [explicit text] Conflict Patient behavior × emergency occurrence → Augmentation
+       CS12  [explicit text] Conflict
        CS13  [explicit text] Conflict: This interaction is not confined to one abstraction level. Occurrence uncertainty in the environment...
-       CS14  [template-only] (template definition only; no case-specific text)
        CS16  [explicit text] conflict resolution uncertainty. Augmentation Poor visibility (fog) increases detection uncertainty. Road fric...
        CS17  [explicit text] Conflict: There is a fundamental trade-off. To reduce the uncertainty of "takeover failure" (human-side), the ...
        CS18  [explicit text] Conflict (trade-off via mitigation actions): Reducing measurement uncertainty (U6) by adding sensors / increas...
 
-   AUGMENTATION  14/18 counted: CS1, CS2, CS4, CS5, CS6, CS7, CS8, CS9, CS11, CS12, CS14, CS15, CS16, CS18
+   AUGMENTATION  12/18 counted: CS1, CS2, CS4, CS5, CS6, CS7, CS9, CS11, CS12, CS15, CS16, CS18
      explicit text   ( 9): CS1, CS2, CS5, CS6, CS11, CS12, CS15, CS16, CS18
      tentative mark  ( 1): CS9
-     template-only   ( 4): CS4, CS7, CS8, CS14
+     label-only      ( 2): CS4, CS7
        CS1   [explicit text] Augmentation: improving responsiveness can decrease instability/overhead under assumptions of no network segme...
        CS2   [explicit text] Augmentation: U1 highly augments U2; a severe hardware anomaly will intrinsically degrade the reliability of t...
-       CS4   [template-only] (template definition only; no case-specific text)
+       CS4   [label-only] selected: 'Uncertainties may exist in all four categories, depending on their interaction at run time.' (templ...
        CS5   [explicit text] Augmentation: The more accurate the sensors/AI modules, the more accurate will be the model in aligning with h...
        CS6   [explicit text] Augmentation Decreasing uncertainty of traffic scenarios and user interactions allow for increasing confidence...
-       CS7   [template-only] (template definition only; no case-specific text)
-       CS8   [template-only] (template definition only; no case-specific text)
+       CS7   [label-only] (label with template definition only; no case-specific text)
        CS9   [tentative mark] augmentation (?) U7 -> U5 -> U1: dominance + augmentation (?)
-       CS11  [explicit text] Vital signal uncertainty × fall detection belief -> Augmentation
-       CS12  [explicit text] Obstacle uncertainty × belief uncertainty -> Augmentation
-       CS14  [template-only] (template definition only; no case-specific text)
+       CS11  [explicit text] Augmentation Signal filtering × emergency detection → Conflict Patient behavior × emergency occurrence → Augme...
+       CS12  [explicit text] Augmentation Battery optimization × exploration behavior → Conflict
        CS15  [explicit text] Augmentation: U1 (Incompleteness) and U2 (Fidelity) are highly correlated since the incomplete identification ...
        CS16  [explicit text] Augmentation Poor visibility (fog) increases detection uncertainty. Road friction (e.g., wet surface) increase...
        CS18  [explicit text] Augmentation (positive coupling): Timing jitter (U2) and delay uncertainty (U3) jointly increase effective “st...
@@ -89,26 +83,26 @@ independence       1        1     4
    INDEPENDENCE  4/18 counted: CS3, CS4, CS8, CS14
      explicit text   ( 1): CS3
      tentative mark  ( 0): -
-     template-only   ( 3): CS4, CS8, CS14
+     label-only      ( 3): CS4, CS8, CS14
        CS3   [explicit text] Independence: From the point of view of uncertainty interaction, U1 is independent from the rest. However, it ...
-       CS4   [template-only] (template definition only; no case-specific text)
-       CS8   [template-only] (template definition only; no case-specific text)
-       CS14  [template-only] (template definition only; no case-specific text)
+       CS4   [label-only] selected: 'Uncertainties may exist in all four categories, depending on their interaction at run time.' (templ...
+       CS8   [label-only] selected: 'Independent' (template definitions only; no case-specific text)
+       CS14  [label-only] selected: 'Independent' (template definitions only; no case-specific text)
 
-   Every manual code is explained by the text (explicit + tentative + template-only): True
+   Every manual code is explained by the text (explicit + tentative + label-only): True
    Full excerpts: output/rq1_interaction_evidence.csv
 
 [Fig.3] Categories per domain (manual coding):
             dominance  conflict  augmentation  independence
 domain                                                     
-Automotive          2         4             4             1
-IT/Cloud            4         5             4             2
+Automotive          1         3             3             1
+IT/Cloud            3         4             3             2
 Robotics            3         2             3             0
 Healthcare          0         1             1             0
 Smart City          1         1             1             1
 Aerospace           1         1             1             0
 
-   Exemplars with all 3 of dominance/conflict/augmentation: 7 | 2: 7 | 1: 4 | 0: 0
+   Exemplars with all 3 of dominance/conflict/augmentation: 5 | 2: 7 | 1: 4 | 0: 2
 
 [6.1.2 / Tab.4] Interaction nature per domain:
 Uncertainty Nature  Heterogeneous  Homogeneous/Mixed

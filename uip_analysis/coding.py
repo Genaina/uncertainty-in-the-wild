@@ -33,19 +33,35 @@ def _strip_template(text: str) -> str:
     return t
 
 
+def _selection(text: str):
+    """Selection line written above the template definitions, as (categories, line).
+
+    Returns (set(), '') when the answer starts directly with the definitions."""
+    first = re.search(r"(?im)^\s*(?:independence|dominance|augmentation|conflict)\s*:", str(text))
+    lead = re.sub(r"\s+", " ", str(text)[:first.start()] if first else "").strip()
+    if not lead:
+        return set(), ""
+    if re.search(r"\ball (?:four|4)\b", lead, re.I):
+        return set(CATS), lead
+    return {c for c, stem in STEMS.items() if re.search(stem, lead, re.I)}, lead
+
+
 def code_interactions(raw: pd.DataFrame, return_evidence: bool = False):
-    """Returns, per case and category, one of: 'explicit', 'tentative', 'template', ''.
+    """Returns, per case and category, one of: 'explicit', 'tentative', 'label', ''.
 
     With return_evidence=True it also returns a dict {(case_id, category): text excerpt} with the
     verbatim text that supports each code.
 
     - explicit  : the category appears followed by case-specific content
     - tentative : marked with '(?)' or '(Possible)'
-    - template  : the contributor only returned the template definitions (label without content)
+    - label     : the contributor selected the category but justified it only with the template
+                  definition (no case-specific text). The selection is read from the line written
+                  above the definitions (e.g. 'Independent', or 'all four categories'); when there is
+                  no such line, the categories whose definitions were kept are the selection.
     - ''        : no evidence (or marked 'N/A in this case')
     """
     label_re = re.compile(r"(?:\(\d\)\s*)?(?:independence|dominance|augmentation|conflict)\b", re.I)
-    rank = {"": 0, "template": 0, "tentative": 1, "explicit": 2}
+    rank = {"": 0, "label": 0, "tentative": 1, "explicit": 2}
     rows, evidence = {}, {}
     for cid, text in raw["Uncertainty Interaction Category"].items():
         t = _strip_template(text)
@@ -84,10 +100,13 @@ def code_interactions(raw: pd.DataFrame, return_evidence: bool = False):
                         snip[cat] = re.sub(r"\s+", " ", g).strip() + " -> " + t[m.start():m.end()]
                     else:
                         snip[cat] = re.sub(r"\s+", " ", t[m.start():m.end() + 170]).strip()
-        if not any(res[c] for c in CATS):          # only empty labels -> template-only answer
-            for c in empty:
-                res[c] = "template"
-                snip[c] = "(template definition only; no case-specific text)"
+        if not any(res[c] for c in CATS):          # only empty labels -> label-only answer
+            sel, lead = _selection(text)
+            chosen = sel if lead else empty
+            for c in chosen:
+                res[c] = "label"
+                snip[c] = (f"selected: '{lead}' (template definitions only; no case-specific text)" if lead
+                           else "(label with template definition only; no case-specific text)")
         rows[cid] = res
         for c in CATS:
             evidence[(cid, c)] = snip.get(c, "")
@@ -96,9 +115,9 @@ def code_interactions(raw: pd.DataFrame, return_evidence: bool = False):
 
 
 def interaction_flags(coded: pd.DataFrame, mode: str) -> pd.DataFrame:
-    """mode='strict': so 'explicit'; 'lenient': explicit+tentative; 'full': +template-only answers."""
+    """mode='strict': only 'explicit'; 'lenient': explicit+tentative; 'full': +label-only answers."""
     ok = {"strict": {"explicit"}, "lenient": {"explicit", "tentative"},
-          "full": {"explicit", "tentative", "template"}}[mode]
+          "full": {"explicit", "tentative", "label"}}[mode]
     return coded.isin(ok)
 
 
