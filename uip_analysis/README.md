@@ -29,8 +29,7 @@ python run_all.py                              # run RQ1..RQ4: prints the report
 ## Package layout
 | Path | Content |
 |---|---|
-| `data/artifacts_case_studies_raw.csv` | The catalogue: one row per exemplar with the contributors' verbatim answers to the characterisation template |
-| `data/CaseStudies_Drive.zip` | The original characterisation forms returned by the contributors (Word documents; CS11 and CS12 share one form) and the blank template, from which the catalogue was curated |
+| `data/artifacts_case_studies_raw.csv` | The catalogue: one row per exemplar with the contributors' answers to the characterisation template, as curated by the authors |
 | `data/manual_interaction_counts.csv` | Manual coding of the interaction categories per exemplar (used by RQ1) |
 | `requirements.txt` | Python dependencies (pandas, matplotlib) |
 | `common.py` | CSV loading, domain map (Table 3 / Fig. 1) and small formatting helpers |
@@ -46,9 +45,8 @@ and the template fields `Uncertainty Sources (verbatim)`, `Uncertainty Interacti
 The *problem space* (sources, interaction category, nature, abstraction gap, impact) feeds RQ1–RQ3; the *solution space*
 (preparedness, applicability, lifecycle, trade-offs, strategy) feeds RQ4. Fields that a contributor left empty are recorded as `Not provided` (one convention for every field, including empty entries inside labelled answers) and are treated as
 **missing information, never as negative evidence** (Section 3.4). Answers such as "unknown" or "N/A in this case" are the contributors' own answers and are kept verbatim.
-
-**`CaseStudies_Drive.zip`** — the contributors' original forms, kept as the primary source: every entry of the catalogue can be traced back to the
-corresponding form. The scripts do not read this file.
+The catalogue is the authors' curated transcription of the contributors' characterisation forms: answers keep the contributors' wording,
+and long answers (notably `Impact` and `Abstraction Gap`) are condensed. The original contributor forms are available from the authors upon request.
 
 **`manual_interaction_counts.csv`** — columns `ID, conflict, dominance, augmentation, independence, label_only`.
 Each value is the number of documented interaction instances of that category in the exemplar; a category counts once per exemplar
