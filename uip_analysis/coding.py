@@ -59,6 +59,7 @@ def code_interactions(raw: pd.DataFrame, return_evidence: bool = False):
                   above the definitions (e.g. 'Independent', or 'all four categories'); when there is
                   no such line, the categories whose definitions were kept are the selection.
     - ''        : no evidence (or marked 'N/A in this case')
+    The state 'analyst' (analyst-derived code, see rq1.py) is added from the manual coding, not from the text.
     """
     label_re = re.compile(r"(?:\(\d\)\s*)?(?:independence|dominance|augmentation|conflict)\b", re.I)
     rank = {"": 0, "label": 0, "tentative": 1, "explicit": 2}
@@ -115,9 +116,9 @@ def code_interactions(raw: pd.DataFrame, return_evidence: bool = False):
 
 
 def interaction_flags(coded: pd.DataFrame, mode: str) -> pd.DataFrame:
-    """mode='strict': only 'explicit'; 'lenient': explicit+tentative; 'full': +label-only answers."""
+    """mode='strict': only 'explicit'; 'lenient': explicit+tentative; 'full': +label-only answers and analyst-derived codes."""
     ok = {"strict": {"explicit"}, "lenient": {"explicit", "tentative"},
-          "full": {"explicit", "tentative", "label"}}[mode]
+          "full": {"explicit", "tentative", "label", "analyst"}}[mode]
     return coded.isin(ok)
 
 

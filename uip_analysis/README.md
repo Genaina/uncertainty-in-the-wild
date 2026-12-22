@@ -48,16 +48,19 @@ The *problem space* (sources, interaction category, nature, abstraction gap, imp
 The catalogue is the authors' curated transcription of the contributors' characterisation forms: answers keep the contributors' wording,
 and long answers (notably `Impact` and `Abstraction Gap`) are condensed. The original contributor forms are available from the authors upon request.
 
-**`manual_interaction_counts.csv`** — columns `ID, conflict, dominance, augmentation, independence, label_only`.
+**`manual_interaction_counts.csv`** — columns `ID, conflict, dominance, augmentation, independence, label_only, analyst_derived`.
 Each value is the number of documented interaction instances of that category in the exemplar; a category counts once per exemplar
-when the value is ≥ 1 (Section 3.4, rule 1). Coding protocol, applied to the verbatim `Uncertainty Interaction Category` text:
-- a category is coded when the text describes it for the case; tentative marks such as `(?)` or `(Possible)` are coded;
+when the value is ≥ 1 (Section 3.4, rule 1). Coding protocol, applied to the `Uncertainty Interaction Category` text:
+- a category is coded when the text describes it for the case; the contributors' tentative marks such as `(Possible)` are coded;
 - a word such as "(dominant)" attached to another label is not a separate category; answers marked "N/A" are not coded;
 - `label_only = 1` flags the four exemplars (CS4, CS7, CS8, CS14) whose contributors selected interaction categories but justified them
   only with the template definitions, without case-specific text. The contributor's selection is what is coded: the line written above the
   definitions when there is one (CS4: "Uncertainties may exist in all four categories, depending on their interaction at run time";
   CS8 and CS14: "Independent"), otherwise the categories whose definitions were kept (CS7: augmentation and conflict).
   `rq1.py` also prints the counts without these four exemplars as a sensitivity check.
+- `analyst_derived = 1` flags CS9, whose contributor described directional dependencies between sources (`U7 -> U5`, `U1 -> U5`,
+  `U7 -> U5 -> U1`) without naming a category; the authors coded them as dominance and augmentation. `rq1.py` also prints the counts
+  without the label-only and analyst-derived exemplars.
 
 **Primary domain.** Each exemplar has one primary domain (Table 3, six domains: Automotive, IT/Cloud, Robotics, Healthcare, Smart City, Aerospace),
 defined by the type of system under study rather than by its deployment context. CS5 (a hospital service robot with a human in the loop)
@@ -77,11 +80,11 @@ is tagged `Healthcare/Robotics` in the CSV and counted as Robotics.
 1. **Domain distribution** (Fig. 1).
 2. **Interaction categories** (dominance, conflict, augmentation, independence), counted per exemplar from `manual_interaction_counts.csv`,
    in total (Section 6.1.1) and per domain (Fig. 3). As a cross-check, `coding.py` codes the verbatim text automatically under three criteria:
-   *strict* (explicit evidence only), *lenient* (+ tentative marks such as `(?)`), *full* (+ label-only answers); the script reports whether the
+   *strict* (explicit evidence only), *lenient* (+ tentative marks such as `(Possible)`), *full* (+ label-only answers and analyst-derived codes); the script reports whether the
    automatic rule reproduces the manual coding. The *full* criterion reproduces the manual coding exactly (9/12/12/4); *strict* and *lenient* show how many
-   category codes rest on explicit case-specific text (6/10/9/1 and 8/10/10/1), the difference being the four label-only exemplars.
-   The report then prints an **evidence section**: for every category, the cases counted, split into *explicit text*, *tentative mark* and *label-only*, with the
-   verbatim excerpt that supports each code, and it confirms that the manual coding is fully explained by these three layers (`rq1_interaction_evidence.csv` holds the full excerpts).
+   category codes rest on contributor text (6/10/9/1 and 7/10/9/1), the difference being the four label-only exemplars and CS9.
+   The report then prints an **evidence section**: for every category, the cases counted, split into *explicit text*, *tentative mark*, *label-only* and *analyst-derived*, with the
+   excerpt that supports each code, and it confirms that the manual coding is fully explained by these four layers (`rq1_interaction_evidence.csv` holds the full excerpts).
 3. **Interaction nature** (Section 6.1.2, Table 4): an exemplar is *heterogeneous* unless its `Uncertainty Nature` field says homogeneous.
 
 Outputs: `rq1_domain_distribution.csv`, `rq1_category_counts.csv`, `rq1_manual_flags.csv`, `rq1_category_by_domain.csv`, `rq1_nature_by_domain.csv`,

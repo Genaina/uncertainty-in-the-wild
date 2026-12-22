@@ -14,10 +14,11 @@ RQ1 - Types of uncertainty interaction
    strict  = explicit case-specific text only
    lenient = + tentative marks '(?)' / '(Possible)'
    full    = + label-only answers (category selected by the contributor, template definition only)
+             + analyst-derived codes (contributor described the dependencies without naming a category)
               strict  lenient  full
-dominance          6        8     9
+dominance          6        7     9
 conflict          10       10    12
-augmentation       9       10    12
+augmentation       9        9    12
 independence       1        1     4
 
 [MANUAL] Per-exemplar counts from the manual coding (n = 18):
@@ -26,21 +27,24 @@ independence       1        1     4
    augmentation  12/18 = 66.7%
    independence   4/18 = 22.2%
    Label-only answers kept in the counts (contributor-selected, no case-specific text): CS4, CS7, CS8, CS14
+   Analyst-derived codes: CS9
    Sensitivity -- excluding the label-only cases (n = 14): dominance 8/14, conflict 10/14, augmentation 10/14, independence 1/14
+   Sensitivity -- excluding the label-only and analyst-derived cases (n = 13): dominance 7/13, conflict 10/13, augmentation 9/13, independence 1/13
    Cross-check: the automatic 'full' rule reproduces the manual coding for every exemplar and category: True
 
 [EVIDENCE] How each manual count is supported by the verbatim text
-   (layers: explicit text -> tentative mark -> label-only; the count is their union)
+   (layers: explicit text -> tentative mark -> label-only -> analyst-derived; the count is their union)
 
    DOMINANCE  9/18 counted: CS2, CS3, CS4, CS5, CS9, CS12, CS15, CS16, CS18
      explicit text   ( 6): CS2, CS3, CS5, CS12, CS15, CS18
-     tentative mark  ( 2): CS9, CS16
+     tentative mark  ( 1): CS16
      label-only      ( 1): CS4
+     analyst-derived ( 1): CS9
        CS2   [explicit text] Dominance: U1 completely dominates U4; the uncertainty of the redundant master activation delay is strictly ir...
        CS3   [explicit text] Dominance: U1 dominates U2; U4 and U2 dominate U3; U5 and U1 dominate U8; U7 and U2 dominate U6. Augmentation:...
        CS4   [label-only] selected: 'Uncertainties may exist in all four categories, depending on their interaction at run time.' (templ...
        CS5   [explicit text] Dominance: If an act of human behavior is not modeled, the model will fail to capture it even if it is probabi...
-       CS9   [tentative mark] dominance (?) U1 -> U5: augmentation (?) U7 -> U5 -> U1: dominance + augmentation (?)
+       CS9   [analyst-derived] analyst-derived from the contributor's answer: U7 -> U5 ; U1 -> U5 ; U7 -> U5 -> U1
        CS12  [explicit text] Dominance (battery uncertainty dominates mission feasibility) Obstacle uncertainty × belief uncertainty → Augm...
        CS15  [explicit text] Dominance: U1 (Incompleteness) dominates U2 (Fidelity) and U3 (AI Reliability). If key variables affecting beh...
        CS16  [tentative mark] Dominance If the resolution logic depends directly on perception confidence (e.g., “if pedestrian probability ...
@@ -50,6 +54,7 @@ independence       1        1     4
      explicit text   (10): CS1, CS2, CS3, CS10, CS11, CS12, CS13, CS16, CS17, CS18
      tentative mark  ( 0): -
      label-only      ( 2): CS4, CS7
+     analyst-derived ( 0): -
        CS1   [explicit text] Conflict (dominant): improving responsiveness (more frequent monitoring/replanning, aggressive leadership chan...
        CS2   [explicit text] Conflict: Mitigating U3 (FDIR Response Latency) requires assigning higher CPU scheduling priority to the activ...
        CS3   [explicit text] Conflict: Reducing U7 by having the system try tactics to measure their latency, increases U4, U3, U6.
@@ -65,15 +70,16 @@ independence       1        1     4
 
    AUGMENTATION  12/18 counted: CS1, CS2, CS4, CS5, CS6, CS7, CS9, CS11, CS12, CS15, CS16, CS18
      explicit text   ( 9): CS1, CS2, CS5, CS6, CS11, CS12, CS15, CS16, CS18
-     tentative mark  ( 1): CS9
+     tentative mark  ( 0): -
      label-only      ( 2): CS4, CS7
+     analyst-derived ( 1): CS9
        CS1   [explicit text] Augmentation: improving responsiveness can decrease instability/overhead under assumptions of no network segme...
        CS2   [explicit text] Augmentation: U1 highly augments U2; a severe hardware anomaly will intrinsically degrade the reliability of t...
        CS4   [label-only] selected: 'Uncertainties may exist in all four categories, depending on their interaction at run time.' (templ...
        CS5   [explicit text] Augmentation: The more accurate the sensors/AI modules, the more accurate will be the model in aligning with h...
        CS6   [explicit text] Augmentation Decreasing uncertainty of traffic scenarios and user interactions allow for increasing confidence...
        CS7   [label-only] (label with template definition only; no case-specific text)
-       CS9   [tentative mark] augmentation (?) U7 -> U5 -> U1: dominance + augmentation (?)
+       CS9   [analyst-derived] analyst-derived from the contributor's answer: U7 -> U5 ; U1 -> U5 ; U7 -> U5 -> U1
        CS11  [explicit text] Augmentation Signal filtering × emergency detection → Conflict Patient behavior × emergency occurrence → Augme...
        CS12  [explicit text] Augmentation Battery optimization × exploration behavior → Conflict
        CS15  [explicit text] Augmentation: U1 (Incompleteness) and U2 (Fidelity) are highly correlated since the incomplete identification ...
@@ -84,12 +90,13 @@ independence       1        1     4
      explicit text   ( 1): CS3
      tentative mark  ( 0): -
      label-only      ( 3): CS4, CS8, CS14
+     analyst-derived ( 0): -
        CS3   [explicit text] Independence: From the point of view of uncertainty interaction, U1 is independent from the rest. However, it ...
        CS4   [label-only] selected: 'Uncertainties may exist in all four categories, depending on their interaction at run time.' (templ...
        CS8   [label-only] selected: 'Independent' (template definitions only; no case-specific text)
        CS14  [label-only] selected: 'Independent' (template definitions only; no case-specific text)
 
-   Every manual code is explained by the text (explicit + tentative + label-only): True
+   Every manual code is explained by the text (explicit + tentative + label-only + analyst-derived): True
    Full excerpts: output/rq1_interaction_evidence.csv
 
 [Fig.3] Categories per domain (manual coding):

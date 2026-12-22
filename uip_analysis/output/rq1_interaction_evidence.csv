@@ -31,9 +31,9 @@ CS8,IT/Cloud,dominance,0,False,no evidence,
 CS8,IT/Cloud,conflict,0,False,no evidence,
 CS8,IT/Cloud,augmentation,0,False,no evidence,
 CS8,IT/Cloud,independence,1,True,label-only,selected: 'Independent' (template definitions only; no case-specific text)
-CS9,IT/Cloud,dominance,2,True,tentative mark,dominance (?) U1 -> U5: augmentation (?) U7 -> U5 -> U1: dominance + augmentation (?)
+CS9,IT/Cloud,dominance,2,True,analyst-derived,analyst-derived from the contributor's answer: U7 -> U5 ; U1 -> U5 ; U7 -> U5 -> U1
 CS9,IT/Cloud,conflict,0,False,no evidence,
-CS9,IT/Cloud,augmentation,1,True,tentative mark,augmentation (?) U7 -> U5 -> U1: dominance + augmentation (?)
+CS9,IT/Cloud,augmentation,1,True,analyst-derived,analyst-derived from the contributor's answer: U7 -> U5 ; U1 -> U5 ; U7 -> U5 -> U1
 CS9,IT/Cloud,independence,0,False,no evidence,
 CS10,IT/Cloud,dominance,0,False,no evidence,
 CS10,IT/Cloud,conflict,1,True,explicit text,"conflict; reducing uncertainty by exploring (in order to learn about frequency and/or locations of when/where uncertain events occur, further exposes the system to cost incurred"
