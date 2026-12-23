@@ -47,19 +47,17 @@ The original forms are available from the authors on request.
 Empty fields are recorded as `Not provided` and treated as **missing information, never as negative evidence** (Section 3.4).
 Answers such as "unknown" or "N/A in this case" are the contributors' own and are kept verbatim.
 
-**`manual_interaction_counts.csv`** — columns `ID, conflict, dominance, augmentation, independence, label_only, analyst_derived`.
-Each value is the number of documented interaction instances of that category in the exemplar; a category counts once per exemplar
-when the value is ≥ 1 (Section 3.4, rule 1). Coding protocol, applied to the `Uncertainty Interaction Category` text:
-- a category is coded when the text describes it for the case; the contributors' tentative marks such as `(Possible)` are coded;
-- a word such as "(dominant)" attached to another label is not a separate category; answers marked "N/A" are not coded;
-- `label_only = 1` flags the four exemplars (CS4, CS7, CS8, CS14) whose contributors selected interaction categories but justified them
-  only with the template definitions, without case-specific text. The contributor's selection is what is coded: the line written above the
-  definitions when there is one (CS4: "Uncertainties may exist in all four categories, depending on their interaction at run time";
-  CS8 and CS14: "Independent"), otherwise the categories whose definitions were kept (CS7: augmentation and conflict).
-  `rq1.py` also prints the counts without these four exemplars as a sensitivity check.
-- `analyst_derived = 1` flags CS9, whose contributor described directional dependencies between sources (`U7 -> U5`, `U1 -> U5`,
-  `U7 -> U5 -> U1`) without naming a category; the authors coded them as dominance and augmentation. `rq1.py` also prints the counts
-  without the label-only and analyst-derived exemplars.
+**`manual_interaction_counts.csv`**. Columns `ID`, `conflict`, `dominance`, `augmentation`, `independence`, `label_only`, `analyst_derived`.
+Each category column holds the number of documented instances in the exemplar, and a category counts once per exemplar when the value is ≥ 1 (Section 3.4, rule 1).
+The `Uncertainty Interaction Category` text is coded as follows.
+- A category is coded when the text describes it for the case, including tentative marks such as `(Possible)`. A qualifier such as "(dominant)" attached to another label
+  is not a separate category, and "N/A" answers are not coded.
+- `label_only = 1` flags CS4, CS7, CS8 and CS14, whose contributors justified their selection only with the template definitions. What is coded is the line written
+  above the definitions (CS4 "Uncertainties may exist in all four categories, depending on their interaction at run time", CS8 and CS14 "Independent") or, for CS7,
+  the categories whose definitions were kept (augmentation and conflict).
+- `analyst_derived = 1` flags CS9, whose contributor described directional dependencies (`U7 -> U5`, `U1 -> U5`, `U7 -> U5 -> U1`) without naming a category.
+  The authors coded them as dominance and augmentation.
+- As a sensitivity check, `rq1.py` also prints the counts without the label-only exemplars, and without both flagged groups.
 
 **Primary domain.** Each exemplar has one primary domain (Table 3, six domains: Automotive, IT/Cloud, Robotics, Healthcare, Smart City, Aerospace),
 defined by the type of system under study rather than by its deployment context. CS5 (a hospital service robot with a human in the loop)
