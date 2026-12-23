@@ -9,12 +9,12 @@ DOMAINS = ["Automotive", "IT/Cloud", "Robotics", "Healthcare", "Smart City", "Ae
 
 # Table 7 - affected quality dimensions
 TABLE7 = {
-    "Safety": ["CS11", "CS12", "CS16", "CS17", "CS18"],
+    "Safety": ["CS6", "CS9", "CS11", "CS12", "CS16", "CS17", "CS18"],
     "Performance": ["CS1", "CS3", "CS8", "CS18"],
-    "Reliability & Availability": ["CS2", "CS13", "CS15"],
+    "Reliability & Availability": ["CS2", "CS9", "CS13", "CS15"],
     "Mission Success": ["CS5", "CS11", "CS12"],
     "Human Factors & Trust": ["CS5", "CS17"],
-    "Resource Efficiency / Cost": ["CS1", "CS3", "CS13", "CS18"],
+    "Resource Efficiency / Cost": ["CS1", "CS3", "CS9", "CS13", "CS18"],
 }
 
 # Table 9 - applicability conditions
@@ -83,5 +83,5 @@ MECHANISMS_623 = {
     "Propagation": ["CS1", "CS13", "CS15", "CS18"],
     "Amplification": ["CS5", "CS11", "CS16", "CS18"],
     "Dominance": ["CS2", "CS5", "CS12", "CS15"],
-    "Trade-off / conflict": ["CS1", "CS7", "CS13", "CS16", "CS17"],
+    "Trade-off / conflict": ["CS1", "CS13", "CS16", "CS17"],
 }

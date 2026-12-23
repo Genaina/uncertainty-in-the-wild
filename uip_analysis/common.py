@@ -11,8 +11,8 @@ RAW = BASE / "data" / "artifacts_case_studies_raw.csv"
 OUT = BASE / "output"
 OUT.mkdir(exist_ok=True)
 
-# PRIMARY domain of each exemplar, as in Table 3 / Figure 1 of the paper. CS5 is tagged
-# 'Healthcare/Robotics' in the CSV; its primary domain is Robotics (see README).
+# PRIMARY domain of each exemplar, as in Table 3 / Figure 1 of the paper. CS5 and CS12 are tagged
+# 'Healthcare/Robotics' in the CSV; their primary domain is Robotics (see README).
 PRIMARY_DOMAIN = {
     "CS1": "IT/Cloud", "CS2": "Aerospace", "CS3": "IT/Cloud", "CS4": "Smart City",
     "CS5": "Robotics", "CS6": "Automotive", "CS7": "Automotive", "CS8": "IT/Cloud",

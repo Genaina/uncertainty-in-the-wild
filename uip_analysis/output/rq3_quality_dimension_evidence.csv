@@ -1,4 +1,6 @@
 dimension,case,support,evidence_excerpt
+Safety,CS6,impact,cenario with vague instruction. Impact: crash or undesirable traffic behavior.
+Safety,CS9,impact,"Impact: reliability and safety, correctness, cost, sustainability impact."
 Safety,CS11,impact,"ignals; metrics mission success, delay, safety, false positives."
 Safety,CS12,trade-offs,"Conservative thresholds → safety ↑, mission completion ↓. Frequent replanning → robustness ↑"
 Safety,CS16,impact,trian crossing ACC acceleration. Impact collision risk.
@@ -9,6 +11,7 @@ Performance,CS3,impact,aptation. Impact: higher uncertainty in response time est
 Performance,CS8,impact,ope metrics spectrum) describing system performance effects.
 Performance,CS18,impact,"changes. Metrics collision probability, tracking error, delays."
 Reliability & Availability,CS2,impact,"Trigger(s): environmental disruption (e.g., radiation). Impact scope: system-wide safe mode or f"
+Reliability & Availability,CS9,impact,"Impact: reliability and safety, correctness, cost, sustainability impact."
 Reliability & Availability,CS13,impact,"Triggers packet loss, failures. Impact reliability cost performance violations."
 Reliability & Availability,CS15,impact,acked configuration. Impact DT mismatch SLA violations.
 Mission Success,CS5,impact,"ses. Metrics: probability of completing mission, fatigue level. Spectrum: mission execution, failure, loss"
@@ -18,5 +21,6 @@ Human Factors & Trust,CS5,impact,"Triggers: human ignores instruction, fatigue i
 Human Factors & Trust,CS17,impact,Trigger ODD boundary; metrics takeover success workload; high severity.
 Resource Efficiency / Cost,CS1,impact,propagation waves. Metrics: number and overhead of replanning. Spectrum: from inefficiency to disruption.
 Resource Efficiency / Cost,CS3,summary,eb application that dynamically adjusts resources and service quality in response to changing workloads. Unc
+Resource Efficiency / Cost,CS9,impact,"t: reliability and safety, correctness, cost, sustainability impact."
 Resource Efficiency / Cost,CS13,impact,"cket loss, failures. Impact reliability cost performance violations."
 Resource Efficiency / Cost,CS18,trade-offs,"ent failures, predictable degradations. Costs: extra instrumentation and modeling effort, performance los"

@@ -12,7 +12,6 @@ Dominance,CS5,True,Uncertainty Interaction Category,"Dominance: If an act of hum
 Dominance,CS12,True,Uncertainty Interaction Category,asurement × mission continuation → Dominance (battery uncertainty dominates mission feasibility)
 Dominance,CS15,True,Uncertainty Interaction Category,Independence: N/A in this case Dominance: U1 (Incompleteness) dominates U2 (Fidelity) and U3
 Trade-off / conflict,CS1,True,Uncertainty Interaction Category,ptions of no network segmentation. Conflict (dominant): improving responsiveness (more frequent mo
-Trade-off / conflict,CS7,False,,
 Trade-off / conflict,CS13,True,Uncertainty Interaction Category,Conflict: This interaction is not confined to one abstraction l
 Trade-off / conflict,CS16,True,Uncertainty Interaction Category,"an probability > threshold”), then reducing detection uncertainty improves decision quality. Impro"
 Trade-off / conflict,CS17,True,Uncertainty Interaction Category,Conflict: There is a fundamental trade-off. To reduce the uncer
