@@ -10,54 +10,19 @@ Autonomous and self-adaptive systems must operate under multiple sources of unce
 
 This repository provides the catalogue and the analysis workflow supporting the study of these interactions across domains such as IT/cloud infrastructures, automotive systems, robotics, healthcare, smart cities, and aerospace. It is intended as a reusable artifact for exploring the collected exemplars, understanding how uncertainty interactions are characterized, and reproducing the analysis reported in the paper.
 
-## Repository structure
+## Reproducing the analysis
 
-- `uip_analysis/` — main analysis package containing the raw catalogue data, coding logic, statistical scripts, and outputs used to reproduce the study.
-- `LICENSE` — MIT license for the analysis scripts. The catalogue data are under CC BY 4.0 (`uip_analysis/data/LICENSE`).
-
-Within `uip_analysis/`, you will find the scripts used to run the analysis, including:
-
-- `run_all.py` — executes the full analysis pipeline.
-- `rq1.py` to `rq4.py` — individual scripts for the paper's research questions.
-- `data/` — the dataset used in the study.
-- `output/` — generated tables, figures, and reports.
-
-## How to use this repository
-
-The repository is intended for two main purposes:
-
-1. To inspect the catalogue of uncertainty-interaction exemplars and their characterization.
-2. To reproduce the analysis workflow described in the paper.
-
-For reproduction, the analysis scripts are located in the `uip_analysis` directory. From there, you can create a virtual environment, install the dependencies, and run the study.
-
-## Quick start
+The catalogue, the analysis scripts and their outputs are in `uip_analysis/`. With Python 3.9 or newer:
 
 ```bash
 cd uip_analysis
 python3 -m venv .venv
-source .venv/bin/activate    # On Windows PowerShell: .venv\Scripts\Activate.ps1
+source .venv/bin/activate    # Windows PowerShell: .venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
 python run_all.py
 ```
 
-This will run the analysis pipeline and generate the outputs in `uip_analysis/output/`.
-
-You can also run the research-question-specific scripts directly:
-
-```bash
-python rq1.py
-python rq2.py
-python rq3.py
-python rq4.py
-```
-
-## Notes
-
-- The analysis is designed to be run from inside the `uip_analysis` directory.
-- The project uses Python 3.9 or newer.
-- The generated report and associated files are stored in `uip_analysis/output/`.
-- The committed outputs were generated with Python 3.14.7, pandas 3.1.1 and matplotlib 3.11.2. `requirements.txt` gives minimum versions only.
+This regenerates the report, tables and figures in `uip_analysis/output/`. See [`uip_analysis/README.md`](uip_analysis/README.md) for the package layout, the coding rules behind each research question, how to read the report, and troubleshooting.
 
 ## Companion roadmap
 
