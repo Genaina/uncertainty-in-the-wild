@@ -1,6 +1,6 @@
 """RQ2 - Which uncertainty sources, system elements, abstraction levels and causal mechanisms participate? (Sec. 6.2)
 
-Section 6.2.1 (abstraction span, Table 5) is computed from the Abstraction Gap field.
+Section 6.2.1 (abstraction gap, Table 5) is computed from the Abstraction Gap field.
 Sections 6.2.2 (sources) and 6.2.3 (causal mechanisms) list, for each kind of source and each mechanism, the exemplars the
 authors assigned to it; the report shows the text of each exemplar that supports the assignment.
 """
@@ -74,7 +74,7 @@ def run(raw=None):
             tab[c] = 0
     tab = tab[["Cross-layer", "Same/Partial"]]
     tab.to_csv(OUT / "rq2_abstraction_by_domain.csv")
-    print("\n[Tab.5] Abstraction span per domain:")
+    print("\n[Tab.5] Abstraction gap per domain:")
     print(tab.to_string())
     for k, v in span.value_counts().items():
         print(f"   {k}: {v}/{n} = {pct(v, n)}  ({cases_to_str(span.index[span == k])})")

@@ -8,7 +8,7 @@ As a result, the project brings together a curated catalogue of cross-domain exe
 
 Autonomous and self-adaptive systems must operate under multiple sources of uncertainty arising from their environments, runtime models, adaptation mechanisms, resources, humans, and goals. Although uncertainty management has been widely studied, uncertainty sources are often considered in isolation, even though practical systems frequently exhibit dependencies in which the presence or treatment of one uncertainty affects another.
 
-This repository provides the catalogue and the analysis workflow supporting the study of these interactions across domains such as AI-enabled cloud infrastructures, automotive systems, robotics, healthcare, smart cities, and aerospace. It is intended as a reusable artifact for exploring the collected exemplars, understanding how uncertainty interactions are characterized, and reproducing the analysis reported in the paper.
+This repository provides the catalogue and the analysis workflow supporting the study of these interactions across domains such as IT/cloud infrastructures, automotive systems, robotics, healthcare, smart cities, and aerospace. It is intended as a reusable artifact for exploring the collected exemplars, understanding how uncertainty interactions are characterized, and reproducing the analysis reported in the paper.
 
 ## Repository structure
 
@@ -57,3 +57,12 @@ python rq4.py
 - The analysis is designed to be run from inside the `uip_analysis` directory.
 - The project uses Python 3.9 or newer.
 - The generated report and associated files are stored in `uip_analysis/output/`.
+- The committed outputs were generated with Python 3.14.7, pandas 3.1.1 and matplotlib 3.11.2. `requirements.txt` gives minimum versions only.
+
+## Companion roadmap
+
+The catalogue and the community roadmap *Uncertainty Interaction in Software-Intensive Systems: A Community Roadmap* (ACM Transactions on Autonomous and Adaptive Systems 21(4), article 31, [doi:10.1145/3846384](https://doi.org/10.1145/3846384)) both come from the UNISON Shonan seminar (Meeting 232). The roadmap is conceptual and prospective, and the catalogue is empirical and retrospective. Section 9 of the paper relates the two. Its Table 13 labels the paper's findings F-U (conceptual foundation), F-A (analysis), F-M (mitigation) and F-T (tooling), mirroring the roadmap's challenge prefixes, and every finding that rests on the catalogue's frequencies can be reproduced with the scripts in `uip_analysis/`.
+
+## How to cite
+
+If you use the catalogue or the scripts, please cite the paper. GitHub's "Cite this repository" button gives the entry from `CITATION.cff`.

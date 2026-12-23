@@ -6,7 +6,7 @@ Uncertainty Interactions in Autonomous and Self-Adaptive Systems*. It takes the 
 codes and assignments behind them.
 
 ## Quick start
-Requirements: Python 3.9 or newer and `git`. The steps use a virtual environment, which works on macOS, Linux and Windows and avoids the
+Requirements: Python 3.9 or newer and `git`. The committed outputs were generated with Python 3.14.7, pandas 3.1.1 and matplotlib 3.11.2. The steps use a virtual environment, which works on macOS, Linux and Windows and avoids the
 `externally-managed-environment` error raised by system-managed Python installations (e.g., Homebrew).
 
 ```bash
@@ -91,7 +91,7 @@ Outputs: `rq1_domain_distribution.csv`, `rq1_category_counts.csv`, `rq1_manual_f
 `rq1_interaction_coding_per_case.csv`, `rq1_interaction_evidence.csv`, `rq1_fig_domains.png`, `rq1_fig_categories.png`.
 
 ### RQ2 — Which sources, abstraction levels and causal mechanisms participate? (`rq2.py`, Section 6.2)
-1. **Abstraction span** (Section 6.2.1, Table 5): *same/partial level* when the `Abstraction Gap` field says "same" or is empty, *cross-layer* otherwise.
+1. **Abstraction gap** (Section 6.2.1, Table 5): *same/partial level* when the `Abstraction Gap` field says "same" or is empty, *cross-layer* otherwise.
 2. **Uncertainty sources** (Section 6.2.2): the kinds of source of each category (environment, resources, model, adaptation functions, goals) and the
    exemplars assigned to each, as listed in the paper. For every assigned exemplar the script shows the supporting excerpt, searched in
    `Uncertainty Sources (verbatim)` first and then in `Applicability Conditions` and `Summary`.

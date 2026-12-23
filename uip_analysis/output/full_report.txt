@@ -127,7 +127,7 @@ Aerospace                       1                  0
 RQ2 - Sources, abstraction levels and causal mechanisms
 ========================================================================
 
-[Tab.5] Abstraction span per domain:
+[Tab.5] Abstraction gap per domain:
 Abstraction Gap  Cross-layer  Same/Partial
 domain                                    
 Automotive                 3             2
