@@ -3,7 +3,9 @@ message: "If you use this catalogue or its analysis scripts, please cite the pap
 title: "Uncertainty in the Wild: catalogue and analysis scripts"
 type: dataset
 version: "1.1"
-license: MIT
+license:
+  - MIT
+  - CC-BY-4.0
 repository-code: "https://github.com/Genaina/uncertainty-in-the-wild"
 abstract: "A curated catalogue of 18 cross-domain exemplars of uncertainty interactions in autonomous and self-adaptive systems, contributed by participants of the UNISON Shonan seminar (Meeting 232), with the scripts that reproduce the RQ1-RQ4 analysis of the accompanying paper."
 keywords:
@@ -205,7 +207,7 @@ references:
       - family-names: "Moreno"
         given-names: "Gabriel A."
       - family-names: "Papadopoulos"
-        given-names: "Alessandro Vittorio"
+        given-names: "Alessandro V."
       - family-names: "Perez-Palacin"
         given-names: "Diego"
       - family-names: "Pianini"

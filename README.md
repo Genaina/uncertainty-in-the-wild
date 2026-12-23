@@ -13,7 +13,7 @@ This repository provides the catalogue and the analysis workflow supporting the 
 ## Repository structure
 
 - `uip_analysis/` — main analysis package containing the raw catalogue data, coding logic, statistical scripts, and outputs used to reproduce the study.
-- `LICENSE` — project license.
+- `LICENSE` — MIT license for the analysis scripts. The catalogue data are under CC BY 4.0 (`uip_analysis/data/LICENSE`).
 
 Within `uip_analysis/`, you will find the scripts used to run the analysis, including:
 
@@ -66,3 +66,7 @@ The catalogue and the community roadmap *Uncertainty Interaction in Software-Int
 ## How to cite
 
 If you use the catalogue or the scripts, please cite the paper. GitHub's "Cite this repository" button gives the entry from `CITATION.cff`.
+
+## License
+
+The analysis scripts are released under the MIT License (`LICENSE`). The catalogue in `uip_analysis/data/` and the generated outputs in `uip_analysis/output/`, which reproduce excerpts of it, are released under the [Creative Commons Attribution 4.0 International License](https://creativecommons.org/licenses/by/4.0/) (`uip_analysis/data/LICENSE`). When reusing the catalogue, please credit it by citing the paper.
