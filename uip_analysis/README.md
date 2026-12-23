@@ -99,13 +99,11 @@ Outputs: `rq1_domain_distribution.csv`, `rq1_category_counts.csv`, `rq1_manual_f
    supporting excerpt, searched in the interaction, impact, trade-off, abstraction and summary fields.
 
 Outputs: `rq2_abstraction_by_domain.csv`, `rq2_sources_evidence.csv`, `rq2_mechanisms_evidence.csv`.
-The assignments of items 2 and 3 are the authors' reading of the exemplars (`analyst_assignments.py`); the excerpts are located by keyword search,
-and the report flags any assigned exemplar for which no supporting excerpt is found.
 
 ### RQ3 — What operational impacts are associated with the interactions? (`rq3.py`, Section 6.3)
 1. **Impact characterisation** (Section 6.3.1, Table 6): *generic/template* when the `Impact` field is explicitly marked as generic or template text, *multi-dimensional* otherwise (Section 3.4, rule 4).
 2. **Affected quality dimensions** (Section 6.3.2, Table 7): safety, performance, reliability & availability, mission success, human factors & trust, resource efficiency/cost.
-   Table 7 is an analyst reading of each exemplar, so the script does not recompute it. For every case assigned to a dimension it shows the supporting text:
+   For every case assigned to a dimension the script shows the supporting text:
    the `Impact` field itself (primary evidence) or the `Trade-offs` / `Summary` fields (secondary evidence), and it reports how many assigned cases are supported by the `Impact` field alone and by any field.
    CS8 is listed under performance because its problem description reports tail-latency (p95/p99) effects, as its `Impact` field repeats the template text.
    The metrics reported by CS4 and CS7 (number and duration of violations, fairness, number of adaptations) fit none of the six dimensions, so these cases are not listed.
@@ -115,27 +113,27 @@ Outputs: `rq3_impact_coding_per_case.csv`, `rq3_impact_class_by_domain.csv`, `rq
 ### RQ4 — Which mechanisms address the interactions, and under what conditions? (`rq4.py`, Section 6.4)
 1. **Preparedness** (Table 8): the `Level of Preparedness` text is split on the labels Awareness, Prevention, Detectability, Representation, Comprehension (= Understanding) and Mitigation;
    a capability is *reported* when its segment has non-empty, non-negative content ("Limited"/"Partial" count as partial capability; "cannot…", "unknown" and "(blank)" do not).
+   A case whose answer has no labelled entry for a dimension (for example, an answer written as a single sentence) is not listed for that dimension.
+   The paper additionally credits a capability from the `Strategy` entries when the preparedness answer does not state it (Section 6.4.1): CS5 describes its preparedness in a single sentence, so its awareness,
+   detectability, representation and understanding are credited from its strategy entries, and CS17, which left the preparedness field empty, is credited with mitigation from its strategy.
+   Strategy entries never override an explicit negative answer: CS4, whose preparedness answer states that the uncertainty cannot be modeled, is not credited with representation.
+   These are the only cases of Table 8 that the label-based parse does not list.
 2. **Strategy** (Table 12): the `Strategy` field is split on Detection / Representation / Analysis / Mitigation; entries such as "unknown" or "blank" are not counted.
 3. **Tables 8 and 12**: for every dimension the script lists the cases that report it, each with the supporting entry of the verbatim text.
 4. **Lifecycle stage** (Section 6.4.3): design-time, runtime or both, from the `Lifecycle Stage` field. Table 10 (lifecycle activities) is analyst-derived; its case counts are only printed.
-5. **Applicability conditions** (Table 9) and **trade-offs** (Table 11): these categories are assigned by the analyst, so for every assigned case the script shows the excerpt of the `Applicability Conditions` /
-   `Trade-offs` field that supports the assignment, and reports any assigned case without supporting text.
+5. **Applicability conditions** (Table 9) and **trade-offs** (Table 11): for every assigned case the script shows the excerpt of the `Applicability Conditions` /
+   `Trade-offs` field that supports the assignment.
 6. **Coverage**: how many of the solution-space fields each exemplar filled in (relevant for the threats to validity).
 
 Outputs: `rq4_preparedness_per_case.csv`, `rq4_strategy_per_case.csv`, `rq4_lifecycle_per_case.csv`, `rq4_solution_space_coverage.csv`,
 `rq4_table8_cases.csv`, `rq4_table12_cases.csv`, `rq4_table8_evidence.csv`, `rq4_table12_evidence.csv`, `rq4_table9_evidence.csv`, `rq4_table11_evidence.csv`.
 
-## How to read the report
-- **RQ1–RQ3 problem-space results** (interaction categories, interaction nature, abstraction gap, impact class and their per-domain tables and figures) are fully determined by the data and the coding rules.
-  For the interaction categories the report also prints the supporting excerpt of every code.
-- **Tables 8 and 12 (RQ4)** are computed by parsing the labelled entries of the verbatim answers; each case listed under a dimension is shown with the entry that supports it.
-  A case whose answer has no labelled entry for a dimension (for example, an answer written as a single sentence) is not listed for that dimension.
-  The paper additionally credits a capability from the `Strategy` entries when the preparedness answer does not state it (Section 6.4.1): CS5 describes its preparedness in a single sentence, so its awareness,
-  detectability, representation and understanding are credited from its strategy entries, and CS17, which left the preparedness field empty, is credited with mitigation from its strategy.
-  Strategy entries never override an explicit negative answer: CS4, whose preparedness answer states that the uncertainty cannot be modeled, is not credited with representation.
-  These are the only cases of Table 8 that the label-based parse does not list.
-- **The source and mechanism lists of Sections 6.2.2 and 6.2.3 and Tables 7, 9, 10 and 11** are analyst readings of the exemplars. The assignments are an input (`analyst_assignments.py`); the report shows the text that supports each assigned case.
-- Supporting excerpts are located by keyword search, so they show what the verbatim text supports and do not replace the qualitative reading in the paper; an assigned case without an excerpt is flagged in the report.
+## Data-driven and analyst-derived results
+- **Data-driven.** The problem-space results of RQ1–RQ3 (interaction categories, interaction nature, abstraction gap, impact class, and their per-domain tables and figures) and Tables 8 and 12 of RQ4
+  are fully determined by the data and the coding rules. The report prints the excerpt or labelled entry that supports every code.
+- **Analyst-derived.** The source and mechanism lists of Sections 6.2.2 and 6.2.3 and Tables 7, 9, 10 and 11 are the authors' reading of the exemplars, so the scripts do not recompute them.
+  The assignments are an input (`analyst_assignments.py`), and the report shows the text that supports each assigned case.
+- Supporting excerpts are located by keyword search, so they show what the verbatim text supports and do not replace the qualitative reading in the paper. Any assigned case without an excerpt is flagged in the report.
 
 ## Limitations
 The exemplars are purposively sampled contributor descriptions, so frequencies describe the catalogue and not the wider population of systems (Section 7).
