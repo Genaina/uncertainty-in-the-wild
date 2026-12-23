@@ -39,14 +39,13 @@ python run_all.py                              # run RQ1..RQ4: prints the report
 | `run_all.py` | Runs the four scripts in order |
 
 ## Input data
-**`artifacts_case_studies_raw.csv`** — comma-separated, UTF-8 (GitHub renders it as an interactive table). Columns: `ID`, `Participant(s)`, `Case Study (Domains)`, `Summary`,
-and the template fields `Uncertainty Sources (verbatim)`, `Uncertainty Interaction Category`, `Uncertainty Nature`, `Abstraction Gap`,
-`Impact`, `Level of Preparedness`, `Applicability Conditions`, `Lifecycle Stage`, `Trade-offs`, `Strategy`.
-The *problem space* (sources, interaction category, nature, abstraction gap, impact) feeds RQ1–RQ3; the *solution space*
-(preparedness, applicability, lifecycle, trade-offs, strategy) feeds RQ4. Fields that a contributor left empty are recorded as `Not provided` (one convention for every field, including empty entries inside labelled answers) and are treated as
-**missing information, never as negative evidence** (Section 3.4). Answers such as "unknown" or "N/A in this case" are the contributors' own answers and are kept verbatim.
-The catalogue is the authors' curated transcription of the contributors' characterisation forms: answers keep the contributors' wording,
-and long answers (notably `Impact` and `Abstraction Gap`) are condensed. The original contributor forms are available from the authors upon request.
+**`artifacts_case_studies_raw.csv`** (UTF-8). One row per exemplar with `ID`, `Participant(s)`, `Case Study (Domains)`, `Summary` and the template fields.
+The problem-space fields (`Uncertainty Sources (verbatim)`, `Uncertainty Interaction Category`, `Uncertainty Nature`, `Abstraction Gap`, `Impact`) feed RQ1–RQ3,
+and the solution-space fields (`Level of Preparedness`, `Applicability Conditions`, `Lifecycle Stage`, `Trade-offs`, `Strategy`) feed RQ4.
+The catalogue is the authors' curated transcription of the contributors' forms. It keeps their wording but condenses long answers, notably `Impact` and `Abstraction Gap`.
+The original forms are available from the authors on request.
+Empty fields are recorded as `Not provided` and treated as **missing information, never as negative evidence** (Section 3.4).
+Answers such as "unknown" or "N/A in this case" are the contributors' own and are kept verbatim.
 
 **`manual_interaction_counts.csv`** — columns `ID, conflict, dominance, augmentation, independence, label_only, analyst_derived`.
 Each value is the number of documented interaction instances of that category in the exemplar; a category counts once per exemplar
